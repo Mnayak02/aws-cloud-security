@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EC2ReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:Describe*",
+        "ec2:Get*",
+        "ec2:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyAllWrite",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:Create*",
+        "ec2:Delete*",
+        "ec2:Modify*",
+        "ec2:Terminate*",
+        "ec2:Start*",
+        "ec2:Stop*",
+        "ec2:Reboot*",
+        "ec2:Run*",
+        "ec2:Authorize*",
+        "ec2:Revoke*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

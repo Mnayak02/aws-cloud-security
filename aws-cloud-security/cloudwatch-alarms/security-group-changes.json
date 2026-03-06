@@ -1,0 +1,17 @@
+{
+  "AlarmName": "Security-Group-Changes",
+  "AlarmDescription": "CIS 4.14 — Triggers on any security group modification. Attackers commonly open inbound ports to establish backdoor access.",
+  "Severity": "MEDIUM",
+  "MetricFilterPattern": "{ ($.eventName = \"AuthorizeSecurityGroupIngress\") || ($.eventName = \"AuthorizeSecurityGroupEgress\") || ($.eventName = \"RevokeSecurityGroupIngress\") || ($.eventName = \"RevokeSecurityGroupEgress\") || ($.eventName = \"CreateSecurityGroup\") || ($.eventName = \"DeleteSecurityGroup\") }",
+  "MetricName": "SecurityGroupChangeCount",
+  "MetricNamespace": "LabSecurityMetrics",
+  "MetricValue": "1",
+  "AlarmThreshold": 1,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "EvaluationPeriods": 1,
+  "Period": 300,
+  "Statistic": "Sum",
+  "TreatMissingData": "notBreaching",
+  "AlarmActions": ["arn:aws:sns:us-east-1:905418136748:lab-security-alerts"],
+  "CIS_Reference": "4.14"
+}

@@ -1,0 +1,17 @@
+{
+  "AlarmName": "IAM-Policy-Changes",
+  "AlarmDescription": "CIS 4.4 — Triggers on any IAM policy creation or modification. Privilege escalation attacks commonly involve creating or modifying IAM policies.",
+  "Severity": "MEDIUM",
+  "MetricFilterPattern": "{ ($.eventName = \"DeleteGroupPolicy\") || ($.eventName = \"DeleteRolePolicy\") || ($.eventName = \"DeleteUserPolicy\") || ($.eventName = \"PutGroupPolicy\") || ($.eventName = \"PutRolePolicy\") || ($.eventName = \"PutUserPolicy\") || ($.eventName = \"CreatePolicy\") || ($.eventName = \"DeletePolicy\") || ($.eventName = \"CreatePolicyVersion\") || ($.eventName = \"DeletePolicyVersion\") || ($.eventName = \"SetDefaultPolicyVersion\") }",
+  "MetricName": "IAMPolicyChangeCount",
+  "MetricNamespace": "LabSecurityMetrics",
+  "MetricValue": "1",
+  "AlarmThreshold": 1,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "EvaluationPeriods": 1,
+  "Period": 300,
+  "Statistic": "Sum",
+  "TreatMissingData": "notBreaching",
+  "AlarmActions": ["arn:aws:sns:us-east-1:905418136748:lab-security-alerts"],
+  "CIS_Reference": "4.4"
+}

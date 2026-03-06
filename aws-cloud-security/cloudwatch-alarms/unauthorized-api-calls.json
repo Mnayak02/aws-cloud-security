@@ -1,0 +1,17 @@
+{
+  "AlarmName": "Unauthorized-API-Calls",
+  "AlarmDescription": "CIS 4.1 — Triggers when 5+ AccessDenied or UnauthorizedOperation errors occur within 5 minutes. May indicate compromised credentials probing for access.",
+  "Severity": "HIGH",
+  "MetricFilterPattern": "{ ($.errorCode = \"AccessDenied\") || ($.errorCode = \"UnauthorizedOperation\") }",
+  "MetricName": "UnauthorizedAPICallCount",
+  "MetricNamespace": "LabSecurityMetrics",
+  "MetricValue": "1",
+  "AlarmThreshold": 5,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "EvaluationPeriods": 1,
+  "Period": 300,
+  "Statistic": "Sum",
+  "TreatMissingData": "notBreaching",
+  "AlarmActions": ["arn:aws:sns:us-east-1:905418136748:lab-security-alerts"],
+  "CIS_Reference": "4.1"
+}
